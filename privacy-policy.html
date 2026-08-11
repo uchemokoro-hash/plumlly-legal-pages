@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plumlly Privacy Policy</title>
+<style>
+  :root {
+    --primary: #185FA5; --primary-pressed: #0C447C;
+    --bg: #FFFFFF; --bg-secondary: #F4F7FA; --text: #0F1B2B; --text-secondary: #57677A; --border: #E3E8EE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0A1420; --bg-secondary: #0E1B2B; --text: #F2F6FA; --text-secondary: #A9B8C7; --border: #22374C; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
+  header img { width:36px; height:36px; border-radius:9px; }
+  header span { font-weight:700; font-size:20px; }
+  h1 { font-size: 28px; margin: 24px 0 4px; }
+  .updated { color: var(--text-secondary); font-size: 14px; margin-bottom: 32px; }
+  h2 { font-size: 19px; margin-top: 40px; color: var(--primary); }
+  h3 { font-size: 16px; margin-top: 24px; }
+  p, li { color: var(--text); font-size: 15.5px; }
+  ul { padding-left: 20px; }
+  table { width:100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { text-align:left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  .callout { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; font-size: 14.5px; color: var(--text-secondary); }
+  a { color: var(--primary); }
+  .placeholder { background: #FCF1DD; color: #7A4E0A; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span style="font-size:22px;">🔵</span>
+      <span>Plumlly</span>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: <span class="placeholder">[INSERT PUBLISH DATE]</span></p>
+
+    <div class="callout">
+      This policy is written to match exactly what the Plumlly app collects and does, as implemented. Fields marked
+      <span class="placeholder">like this</span> are legal/business details only you can fill in (company name,
+      registered address, jurisdiction) — have this reviewed by counsel before publishing.
+    </div>
+
+    <p>
+      Plumlly ("Plumlly", "we", "us") is a scheduling app that lets hosts share a booking link, sync it with their
+      calendar, and let invitees book meetings. This policy explains what data we collect through the Plumlly
+      mobile app, why we collect it, who we share it with, and the choices you have.
+    </p>
+
+    <h2>1. Who this applies to</h2>
+    <p>
+      This policy covers two kinds of people: <strong>hosts</strong>, who create a Plumlly account, connect a
+      calendar, and set up event types; and <strong>invitees</strong>, who use a host's public booking link to
+      schedule a meeting. Invitees do not need a Plumlly account.
+    </p>
+
+    <h2>2. What we collect</h2>
+    <table>
+      <tr><th>Data</th><th>From whom</th><th>Why we collect it</th></tr>
+      <tr>
+        <td>Account email address, and a hashed password if you sign up with email</td>
+        <td>Hosts</td>
+        <td>To create and secure your account and let you sign back in.</td>
+      </tr>
+      <tr>
+        <td>Name and profile identifier from Sign in with Apple or Sign in with Google, if you use those instead of email</td>
+        <td>Hosts</td>
+        <td>To create your account without a separate password. Apple/Google may let you hide your real email behind a relay address — we only ever see the address you choose to share.</td>
+      </tr>
+      <tr>
+        <td>Calendar free/busy times</td>
+        <td>Hosts, via connected Google Calendar or (iOS) Apple Calendar</td>
+        <td>To calculate which time slots are actually open before showing them to invitees, so you're never double-booked.</td>
+      </tr>
+      <tr>
+        <td>Calendar event details for meetings booked through Plumlly (title, time, invitee, video/phone/location info)</td>
+        <td>Created by Plumlly on your calendar</td>
+        <td>So a booked meeting shows up on your calendar like any other event.</td>
+      </tr>
+      <tr>
+        <td>Invitee name, email address, and any note they type when booking</td>
+        <td>Invitees</td>
+        <td>To confirm the booking, email both parties, and (if a note is left) generate a short AI meeting-prep summary for the host.</td>
+      </tr>
+      <tr>
+        <td>Event type details you create (title, description, duration, location type)</td>
+        <td>Hosts</td>
+        <td>To power your public booking page.</td>
+      </tr>
+      <tr>
+        <td>Subscription status (free or premium) and purchase tokens</td>
+        <td>Apple App Store / Google Play, via RevenueCat</td>
+        <td>To unlock premium features you've paid for. We never see or store your card number — Apple/Google handle payment directly.</td>
+      </tr>
+      <tr>
+        <td>Notification preferences (on/off, minutes-before)</td>
+        <td>Hosts</td>
+        <td>To schedule the optional on-device meeting reminder you configure in Settings.</td>
+      </tr>
+      <tr>
+        <td>Device time zone</td>
+        <td>Hosts and invitees (read from the device, not stored beyond what's needed to display correct times)</td>
+        <td>To show and book meetings in the correct local time.</td>
+      </tr>
+    </table>
+
+    <p><strong>We do not collect:</strong> your calendar's private event content beyond what's needed to compute
+    busy/free (we don't read titles or descriptions of your other, non-Plumlly calendar events); precise device
+    location; contacts; photos; browsing history outside the app; or advertising identifiers. Plumlly does not run
+    third-party ad tracking.</p>
+
+    <h2>3. How we use your data</h2>
+    <ul>
+      <li>To operate your account and authenticate you.</li>
+      <li>To show accurate availability and let invitees book real, open time slots.</li>
+      <li>To create, update, and cancel calendar events for meetings booked through Plumlly.</li>
+      <li>To send transactional emails — booking confirmed, rescheduled, or canceled — to hosts and invitees. These are the only emails Plumlly sends about bookings; we do not send SMS text messages or push notifications for bookings.</li>
+      <li>To generate an AI meeting-prep summary from an invitee's note, shown only to the host of that meeting.</li>
+      <li>To process subscription purchases and determine premium feature access.</li>
+      <li>To respond to support requests and enforce our Terms of Use.</li>
+    </ul>
+
+    <h2>4. Who we share data with</h2>
+    <p>We share data only with the service providers needed to run Plumlly, each bound by their own privacy/security terms:</p>
+    <ul>
+      <li><strong>Supabase</strong> — hosts our database and authentication (stores account, event type, booking, and availability data).</li>
+      <li><strong>Google Calendar API</strong> — used only if you connect Google Calendar, to read free/busy times and create booked events.</li>
+      <li><strong>Apple EventKit (on-device)</strong> — used only if you connect Apple Calendar on iOS; this data stays on your device and iCloud, not on our servers, except the booking details Plumlly writes as an event.</li>
+      <li><strong>Anthropic</strong> — receives only the invitee's note text (not their name or email) to generate the AI meeting-prep summary.</li>
+      <li><strong>Resend</strong> — our email delivery provider, used to send booking confirmation/reschedule/cancellation emails.</li>
+      <li><strong>RevenueCat, Apple App Store, Google Play</strong> — process subscription purchases and report entitlement status back to Plumlly.</li>
+    </ul>
+    <p>We do not sell your personal data, and we do not share it with data brokers or advertisers.</p>
+
+    <h2>5. Your choices and rights</h2>
+    <ul>
+      <li><strong>Disconnect a calendar</strong> anytime in Settings → Calendar connections.</li>
+      <li><strong>Export your data</strong> anytime in Settings → Export your data, which emails you a JSON file of everything tied to your account.</li>
+      <li><strong>Delete your account</strong> in-app (Settings → Delete account, with typed confirmation) or, on Android, at
+        <a href="https://plumlly.app/delete-account">plumlly.app/delete-account</a> without opening the app at all.
+        Deleting your account removes your profile, event types, bookings, availability, and calendar connection
+        records from our database.</li>
+      <li>Depending on where you live, you may have additional rights (access, correction, portability, objection) under
+        laws like the GDPR or CCPA/CPRA. Contact us using the details below to exercise them.</li>
+    </ul>
+
+    <h2>6. Data retention</h2>
+    <p>
+      We keep account and booking data for as long as your account is active, plus a limited period afterward to
+      comply with legal, tax, and dispute-resolution obligations. Deleting your account removes your data from our
+      production database; backups are purged on a rolling schedule, typically within
+      <span class="placeholder">[INSERT BACKUP RETENTION WINDOW]</span>.
+    </p>
+
+    <h2>7. Children's privacy</h2>
+    <p>Plumlly is not directed to children under 13 (or the minimum age required by your country), and we do not knowingly collect data from them.</p>
+
+    <h2>8. International data transfers</h2>
+    <p>Our service providers may process data outside your home country. Where required, we rely on standard contractual clauses or equivalent safeguards.</p>
+
+    <h2>9. Security</h2>
+    <p>We use industry-standard measures — encryption in transit, access-controlled databases, and row-level security policies restricting who can read what — to protect your data. No method of transmission or storage is 100% secure.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>If we make material changes, we'll update the date at the top of this page and, where required, notify you in-app.</p>
+
+    <h2>11. Contact us</h2>
+    <p>
+      <span class="placeholder">[Company/Developer legal name]</span><br/>
+      <span class="placeholder">[Registered address]</span><br/>
+      Email: <a href="mailto:privacy@plumlly.app">privacy@plumlly.app</a>
+    </p>
+
+    <footer>© <span class="placeholder">[YEAR]</span> Plumlly. This page is also linked from Settings inside the app, and provided as the Privacy Policy URL for App Store Connect and Google Play Console.</footer>
+  </div>
+</body>
+</html>

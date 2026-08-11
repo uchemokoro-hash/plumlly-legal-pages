@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delete your Plumlly account</title>
+<style>
+  :root { --primary:#185FA5; --primary-pressed:#0C447C; --bg:#FFFFFF; --bg-secondary:#F4F7FA; --text:#0F1B2B; --text-secondary:#57677A; --border:#E3E8EE; --danger:#D14343; --danger-tint:#FBEAEA; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0A1420; --bg-secondary:#0E1B2B; --text:#F2F6FA; --text-secondary:#A9B8C7; --border:#22374C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg-secondary); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 56px 20px; }
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; box-shadow: 0 4px 24px rgba(15,27,43,0.06); }
+  header { display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom: 20px; }
+  header span:last-child { font-weight:700; font-size:18px; }
+  h1 { font-size: 22px; text-align:center; margin: 0 0 8px; }
+  p.lead { text-align:center; color: var(--text-secondary); font-size: 14.5px; margin: 0 0 28px; }
+  .icon-badge { width:56px; height:56px; border-radius:16px; background:var(--danger-tint); color:var(--danger); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:24px; }
+  label { display:block; font-size: 13px; font-weight:600; color: var(--text-secondary); margin-bottom: 6px; }
+  input[type=email] { width:100%; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; margin-bottom: 16px; }
+  input[type=email]:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+  button { width:100%; padding: 14px; border-radius: 10px; border: none; background: var(--danger); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  button:active { background: #B23434; }
+  .note { font-size: 13px; color: var(--text-secondary); margin-top: 18px; line-height: 1.5; }
+  .state { display:none; text-align:center; }
+  .state.active { display:block; }
+  .success-icon { width:56px; height:56px; border-radius:28px; background:#E4F7EF; color:#1E9E6B; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:26px; }
+  a { color: var(--primary); }
+  footer { text-align:center; margin-top: 28px; font-size: 12.5px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header><span style="font-size:20px;">🔵</span><span>Plumlly</span></header>
+
+    <div class="card">
+      <div id="form-state" class="state active">
+        <div class="icon-badge">🗑️</div>
+        <h1>Delete your Plumlly account</h1>
+        <p class="lead">
+          Request account deletion without opening the app. This permanently removes your profile, event types,
+          bookings, and calendar connections from Plumlly.
+        </p>
+
+        <form id="delete-form">
+          <label for="email">Account email</label>
+          <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" />
+          <button type="submit" id="submit-btn">Send deletion confirmation email</button>
+        </form>
+
+        <p class="note">
+          For your security, we'll email a confirmation link to that address — deletion only happens after you click
+          it. This makes sure only the account owner can delete it, without needing to sign in here. If you'd rather
+          delete from within the app, go to <strong>Settings → Delete account</strong>.
+        </p>
+      </div>
+
+      <div id="sent-state" class="state">
+        <div class="success-icon">✓</div>
+        <h1>Check your email</h1>
+        <p class="lead">
+          If that address matches a Plumlly account, we've sent a confirmation link to it. Open it to permanently
+          delete the account. The link expires after use.
+        </p>
+      </div>
+
+      <div id="error-state" class="state">
+        <div class="icon-badge">!</div>
+        <h1>Something went wrong</h1>
+        <p class="lead">Please try again in a few minutes, or email <a href="mailto:support@plumlly.app">support@plumlly.app</a> directly.</p>
+      </div>
+    </div>
+
+    <footer>
+      <a href="https://plumlly.app/privacy">Privacy Policy</a> · <a href="https://plumlly.app/terms">Terms of Use</a>
+    </footer>
+  </div>
+
+  <script>
+    // Fill this in once your Supabase project is live:
+    // https://<project-ref>.supabase.co/functions/v1/request-account-deletion
+    const REQUEST_DELETION_ENDPOINT = 'https://YOUR-PROJECT-REF.supabase.co/functions/v1/request-account-deletion';
+
+    const form = document.getElementById('delete-form');
+    const formState = document.getElementById('form-state');
+    const sentState = document.getElementById('sent-state');
+    const errorState = document.getElementById('error-state');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (!email) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(REQUEST_DELETION_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        formState.classList.remove('active');
+        sentState.classList.add('active');
+      } catch (err) {
+        formState.classList.remove('active');
+        errorState.classList.add('active');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send deletion confirmation email';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Shared styles for Plumlly's static legal/support pages.
+   Inlined into each .html file at build time isn't required — this file is
+   provided for reference/editing convenience; each page also carries its
+   own <style> copy so every file can be hosted standalone. */
+:root {
+  --primary: #185FA5;
+  --primary-pressed: #0C447C;
+  --bg: #FFFFFF;
+  --bg-secondary: #F4F7FA;
+  --text: #0F1B2B;
+  --text-secondary: #57677A;
+  --border: #E3E8EE;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1420;
+    --bg-secondary: #0E1B2B;
+    --text: #F2F6FA;
+    --text-secondary: #A9B8C7;
+    --border: #22374C;
+  }
+}
